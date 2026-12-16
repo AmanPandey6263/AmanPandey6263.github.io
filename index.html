@@ -396,7 +396,7 @@ var ws=h1.firstChild.textContent.trim().split(/\s+/),frag=document.createDocumen
 h1.setAttribute("aria-label",ws.join(" "));
 ws.forEach(function(w,i){var s=document.createElement("span");s.className="w";s.setAttribute("aria-hidden","true");s.textContent=w;frag.appendChild(s);if(i<ws.length-1){var d=document.createElement("span");d.setAttribute("aria-hidden","true");d.innerHTML=LAPTOP;frag.appendChild(d.firstChild)}});
 h1.replaceChild(frag,h1.firstChild);
-var us=h1.querySelector(":scope>svg");if(us){us.setAttribute("preserveAspectRatio","none");us.setAttribute("class","us")}}
+var us=h1.querySelector(":scope>svg:not(.dd)");if(us){us.setAttribute("preserveAspectRatio","none");us.setAttribute("class","us")}}
 
 /* hero doodles */
 var hero=$(".hero");

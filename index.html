@@ -68,10 +68,12 @@ h1>svg.us path{stroke:var(--tomato);stroke-width:6;stroke-linecap:round;fill:non
 @keyframes blink{50%{opacity:0}}
 .at{display:inline-block;margin:14px 0 22px;font:600 .82rem var(--body);color:var(--ink);background:var(--mustard);border-radius:999px;padding:4px 16px;transform:rotate(-1.5deg);box-shadow:0 2px 0 rgba(27,33,64,.25)}
 .hact{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 22px}
-.hbtn{display:inline-flex;align-items:center;gap:8px;font:600 .88rem var(--body);text-decoration:none;border-radius:999px;padding:10px 20px;border:1px solid var(--line);background:var(--paper2);color:var(--ink);transition:transform .25s cubic-bezier(.3,1.6,.5,1),background .2s,color .2s,border-color .2s}
-.hbtn:hover{transform:translateY(-3px) rotate(-1deg);border-color:var(--tomato);color:var(--tomato)}
-.hbtn.pri{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.hbtn.pri:hover{background:var(--tomato);border-color:var(--tomato);color:#fff}
+.hbtn{display:inline-flex;align-items:center;gap:8px;font:600 .88rem var(--body);text-decoration:none;border-radius:999px;padding:10px 22px;border:1.5px solid var(--line);background:var(--paper2);color:var(--ink);transition:transform .25s cubic-bezier(.3,1.6,.5,1),background .2s,color .2s,border-color .2s,box-shadow .2s}
+.hbtn:hover{transform:translateY(-3px) rotate(-1deg)}
+.hbtn.pri{background:var(--tomato);color:#fff;border-color:var(--tomato);box-shadow:0 6px 18px color-mix(in srgb,var(--tomato) 28%,transparent)}
+.hbtn.pri:hover{background:var(--ink);border-color:var(--ink);color:var(--paper);box-shadow:0 8px 20px rgba(0,0,0,.18)}
+.hbtn.res{background:color-mix(in srgb,var(--mustard) 16%,var(--paper2));border-color:color-mix(in srgb,var(--mustard) 65%,var(--line));color:var(--ink)}
+.hbtn.res:hover{background:var(--mustard);border-color:var(--mustard);color:#1b2140}
 .pitch{max-width:34ch;font-size:clamp(1.15rem,1.7vw,1.45rem);line-height:1.6;margin-bottom:20px;color:var(--ink)}
 .meta{font:500 .82rem var(--body);color:var(--mute)}
 .meta b{color:var(--tomato)}
@@ -223,7 +225,7 @@ h3.u{margin:0 0 20px;font:700 clamp(1.9rem,3vw,2.6rem)/1 var(--disp);letter-spac
 <h1>Aman Pandey<svg viewBox="0 0 400 16" preserveAspectRatio="none" aria-hidden="true"><path d="M2 10 Q100 2 200 9 T398 6" fill="none" stroke="var(--red)" stroke-width="4" stroke-linecap="round"/></svg></h1>
 <p class="role" aria-label="Data Analyst and Builder"><span id="rt" aria-hidden="true">Data Analyst &amp; Builder</span><span class="caret" aria-hidden="true"></span></p>
 <p class="at">Sophomore @ IIT Madras</p>
-<div class="hact"><a class="hbtn pri" href="#work">Selected Work ↓</a><button class="hbtn" id="hmail" type="button">Copy Email</button></div>
+<div class="hact"><a class="hbtn pri" href="#work">Selected Work ↓</a><a class="hbtn res" href="Aman%20Pandey%20CV%20(%20updated%20Dec%202026%20).pdf" target="_blank" rel="noopener noreferrer">Resume ↗</a></div>
 <p class="meta"><b>●</b> India · IST (GMT +5:30)<span class="hide-m"> &nbsp;·&nbsp; Press <span class="kbd">Ctrl</span> <span class="kbd">K</span> to jump anywhere</span></p>
 </div></div>
 
@@ -322,7 +324,7 @@ $("#th").addEventListener("click",toggleTheme);
 function copyEmail(e){if(e)e.preventDefault();
 function fb(){var r=document.createRange();r.selectNodeContents($("#em"));var g=getSelection();g.removeAllRanges();g.addRange(r);toast("Selected. Press Ctrl/Cmd+C")}
 try{navigator.clipboard.writeText(EMAIL).then(function(){toast("Email copied")},fb)}catch(x){fb()}}
-$("#mail").addEventListener("click",copyEmail);$("#cp").addEventListener("click",copyEmail);$("#hmail").addEventListener("click",copyEmail);
+$("#mail").addEventListener("click",copyEmail);$("#cp").addEventListener("click",copyEmail);
 
 /* scroll progress + active section */
 var tick=false;function prog(){var h=root.scrollHeight-innerHeight;$("#bar").style.transform="scaleX("+(h>0?Math.min(1,scrollY/h):0)+")";tick=false}

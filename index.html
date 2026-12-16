@@ -187,7 +187,7 @@ h3.u{margin:0 0 20px;font:700 clamp(1.9rem,3vw,2.6rem)/1 var(--disp);letter-spac
 @keyframes spin{to{transform:rotate(360deg)}}
 .js .rv{opacity:0;transform:translateY(44px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
 .js .rv.in{opacity:1;transform:none}
-@media(max-width:860px){nav{font-size:.82rem}nav a{padding:8px 11px}nav a.home{padding:4px 10px}.pill{padding:8px 11px;font-size:.72rem}#th{width:36px;height:36px}.hide-m{display:none}.hl>:not(h1):not(.hi){margin-left:0}#about{display:block}#about>.art{margin-top:6vh;position:relative;top:0}.job{grid-template-columns:1fr}.job>.co,.job>h3,.job>ul,.job>.date{grid-area:auto;justify-self:start;text-align:left}.job>.date{margin-bottom:12px;order:-1}.grid,.two{grid-template-columns:1fr}.card:nth-child(2){margin-top:0}.cta{display:block}.cta>.art{margin-bottom:24px}section{padding-top:14vh}.cue{display:none}}
+@media(max-width:860px){.hero{padding:13vh 0 22vh}.hero .dood:nth-of-type(2){right:4%!important;bottom:12%!important}.hero .dood:nth-of-type(2) svg{width:86px;height:auto}.hero .dood:nth-of-type(3){right:3%!important;bottom:4.5%!important}.hero .dood:nth-of-type(3) svg{width:105px;height:auto}nav{font-size:.82rem}nav a{padding:8px 11px}nav a.home{padding:4px 10px}.pill{padding:8px 11px;font-size:.72rem}#th{width:36px;height:36px}.hide-m{display:none}.hl>:not(h1):not(.hi){margin-left:0}#about{display:block}#about>.art{margin-top:6vh;position:relative;top:0}.job{grid-template-columns:1fr}.job>.co,.job>h3,.job>ul,.job>.date{grid-area:auto;justify-self:start;text-align:left}.job>.date{margin-bottom:12px;order:-1}.grid,.two{grid-template-columns:1fr}.card:nth-child(2){margin-top:0}.cta{display:block}.cta>.art{margin-bottom:24px}section{padding-top:14vh}.cue{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js h1{clip-path:none}.ready h1,.ready .hl>:not(h1){animation:none}.js .hl>:not(h1),.js .rv{opacity:1;transform:none}h1>svg.us path{stroke-dashoffset:0;animation:none}.chartline{stroke-dashoffset:0}.steam,.spark,.plane,.sunr,.cue,.role .caret{animation:none}}
 @media print{nav,#bar,#trk,#toast,#pal,.filters,body::after{display:none}}
 </style>
@@ -206,7 +206,7 @@ h3.u{margin:0 0 20px;font:700 clamp(1.9rem,3vw,2.6rem)/1 var(--disp);letter-spac
 <h1>Aman Pandey<svg viewBox="0 0 400 16" preserveAspectRatio="none" aria-hidden="true"><path d="M2 10 Q100 2 200 9 T398 6" fill="none" stroke="var(--red)" stroke-width="4" stroke-linecap="round"/></svg></h1>
 <p class="role" aria-label="Data Analyst and Builder"><span id="rt" aria-hidden="true">Data Analyst &amp; Builder</span><span class="caret" aria-hidden="true"></span></p>
 <p class="at">Sophomore @ IIT Madras</p>
-<p class="meta"><b>●</b> India · IST (GMT +5:30) &nbsp;·&nbsp; Press <span class="kbd">Ctrl</span> <span class="kbd">K</span> to jump anywhere</p>
+<p class="meta"><b>●</b> India · IST (GMT +5:30)<span class="hide-m"> &nbsp;·&nbsp; Press <span class="kbd">Ctrl</span> <span class="kbd">K</span> to jump anywhere</span></p>
 </div></div>
 
 <section id="about"><h2>About me</h2>
@@ -400,7 +400,7 @@ var us=h1.querySelector(":scope>svg:not(.dd)");if(us){us.setAttribute("preserveA
 
 /* hero doodles */
 var hero=$(".hero");
-if(hero){hero.insertAdjacentHTML("beforeend",dood("right:5%;top:14%","<div style='transform:rotate(8deg)'>"+STARS+"</div>",18)+dood("right:9%;bottom:24%","<div style='transform:rotate(-8deg)'>"+BARS+"</div>",-24)+dood("right:3%;bottom:11%","<div style='transform:rotate(-14deg)'>"+PENCIL+"</div>",30)+CUE)}
+if(hero){hero.insertAdjacentHTML("beforeend",dood("right:5%;top:14%","<div style='transform:rotate(8deg)'>"+STARS+"</div>",18)+dood("right:2%;bottom:19%","<div style='transform:rotate(-8deg)'>"+BARS+"</div>",-24)+dood("right:1.5%;bottom:7%","<div style='transform:rotate(-14deg)'>"+PENCIL+"</div>",30)+CUE)}
 
 /* illustrations */
 var about=$("#about");if(about){var a1=document.createElement("div");a1.className="art";a1.innerHTML=DESK;about.appendChild(a1)}

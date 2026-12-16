@@ -339,16 +339,27 @@ function box(k,x,y,w,t,s,hot){return '<g class="nd'+(hot?" hot":"")+'" data-n="'
 function ln(e,a,b,c,d){return '<line data-e="'+e+'" x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'"/>'}
 var dia='<defs><marker id="ARID" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--mute)"/></marker><marker id="AHID" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--tomato)"/></marker></defs>';
 var nMap={vue:{e:["v-f"],li:[3,0]},flask:{e:["v-f","f-db","f-rd"],li:[0,1]},db:{e:["f-db"],li:[1,2]},redis:{e:["f-rd","rd-cel"],li:[1,2]},celery:{e:["rd-cel"],li:[2]}};
-var hops=[["vue","v-f",112,75,156,75,"Vue 3 SPA → Flask API"],["flask","f-db",268,66,316,36,"Flask API → SQLite"],["flask","f-rd",268,84,316,116,"Flask API → Redis"],["redis","rd-cel",410,121,434,121,"Redis → Celery workers"]];
+var cfg={
+ontreq:{
+n:[["vue",8,54,104,"Vue 3 + PWA","Multi-page · Chart.js"],["flask",158,54,110,"Flask API","JWT · 3 Roles",1],["db",318,8,92,"SQLite","Booking Lock"],["redis",318,100,92,"Redis","Message Broker"],["celery",436,100,78,"Celery Beat","Scheduled"]],
+h:[["vue","v-f",112,75,156,75,"Vue 3 + PWA → Flask API"],["flask","f-db",268,66,316,36,"Flask API → SQLite"],["flask","f-rd",268,84,316,116,"Flask API → Redis"],["redis","rd-cel",410,121,434,121,"Redis → Celery Beat"]]
+},
+hosp:{
+n:[["vue",8,54,104,"Vue 3 SPA","Single-page · PWA"],["flask",158,54,110,"Flask API","REST + JWT",1],["db",318,8,92,"SQLite","Scheduling DB"],["redis",318,100,92,"Redis","Cache + Broker"],["celery",436,100,78,"Celery","Async Workers"]],
+h:[["vue","v-f",112,75,156,75,"Vue 3 SPA → Flask API"],["flask","f-db",268,66,316,36,"Flask API → SQLite"],["flask","f-rd",268,84,316,116,"Flask API → Redis"],["redis","rd-cel",410,121,434,121,"Redis → Celery Workers"]]
+}
+};
 $$(".dg").forEach(function(s,i){
-var id="ar"+i,hid="ah"+i,det=s.closest("details"),lis=$$("li",det);
+var id="ar"+i,hid="ah"+i,det=s.closest("details"),card=s.closest(".card"),lis=$$("li",det);
+var title=((card&&card.querySelector("h3"))||{}).textContent||"";
+var c=/ontreq/i.test(title)?cfg.ontreq:cfg.hosp;
 var bar=document.createElement("div");bar.className="dg-bar";
 bar.innerHTML='<button type="button" class="dg-btn">▶ Trace Request</button><span class="dg-note">Hover or click any node</span>';
 s.parentNode.insertBefore(bar,s);
 var btn=bar.firstChild,note=bar.lastChild;
 s.innerHTML=dia.replace("ARID",id).replace("AHID",hid)+
 ln("v-f",112,75,156,75)+ln("f-db",268,66,316,36)+ln("f-rd",268,84,316,116)+ln("rd-cel",410,121,434,121)+
-box("vue",8,54,104,"Vue 3 SPA","PWA")+box("flask",158,54,110,"Flask API","REST + JWT",1)+box("db",318,8,92,"SQLite","SQLAlchemy")+box("redis",318,100,92,"Redis","cache + broker")+box("celery",436,100,78,"Celery","workers")+
+c.n.map(function(b){return box(b[0],b[1],b[2],b[3],b[4],b[5],b[6])}).join("")+
 '<circle class="pkt" r="4.5" cx="112" cy="75"/>';
 var lines=$$("line",s),nds=$$(".nd",s),pkt=$(".pkt",s),timer=null;
 function clear(){lines.forEach(function(l){l.classList.remove("act");l.style.markerEnd="url(#"+id+")"});nds.forEach(function(n){n.classList.remove("act")});lis.forEach(function(li){li.classList.remove("hi-li")});pkt.classList.remove("on")}
@@ -360,8 +371,8 @@ clear();
 nds.forEach(function(n){n.addEventListener("mouseenter",function(){if(!timer)focus(n.dataset.n)});n.addEventListener("click",function(){clearTimeout(timer);timer=null;focus(n.dataset.n);note.textContent=n.querySelector("text").textContent})});
 s.addEventListener("mouseleave",function(){if(!timer){clear();note.textContent="Hover or click any node"}});
 btn.addEventListener("click",function(){if(timer){clearTimeout(timer);timer=null;clear();note.textContent="Hover or click any node";return}
-var step=0;(function next(){if(step>=hops.length){timer=setTimeout(function(){timer=null;clear();note.textContent="Hover or click any node"},500);return}
-var h=hops[step++];focus(h[0]);note.textContent=h[6];pkt.classList.add("on");
+var step=0;(function next(){if(step>=c.h.length){timer=setTimeout(function(){timer=null;clear();note.textContent="Hover or click any node"},500);return}
+var h=c.h[step++];focus(h[0]);note.textContent=h[6];pkt.classList.add("on");
 var t0=performance.now();(function anim(now){var p=Math.min(1,(now-t0)/550);pkt.setAttribute("cx",h[2]+(h[4]-h[2])*p);pkt.setAttribute("cy",h[3]+(h[5]-h[3])*p);if(p<1)requestAnimationFrame(anim);else timer=setTimeout(next,140)})(t0)})()})
 });
 
